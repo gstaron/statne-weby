@@ -1,0 +1,4 @@
+# surové dáta (35 MB index + 18k detailov s menami štatutárov a bankovým spojením) – dajú sa znova stiahnuť skriptami
+raw/
+__pycache__/
+pilot/data/

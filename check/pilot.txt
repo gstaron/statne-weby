@@ -1,0 +1,11 @@
+# slug  URL zo SOVM (presmerovanie sa dohľadá automaticky)
+vlada     http://www.vlada.cz
+mf        http://www.mfcr.cz
+mpsv      http://www.mpsv.cz
+mzp       http://www.mzp.cz/
+praha     https://praha.eu
+praha6    https://www.praha6.cz   # praha2.cz: robots.txt zakazuje všetkých robotov okrem vyhľadávačov
+praha10   https://praha10.cz/
+jmk       http://www.kr-jihomoravsky.cz
+liberecky http://www.kraj-lbc.cz
+csu       https://www.czso.cz/

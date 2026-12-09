@@ -1,0 +1,18 @@
+﻿typ_subjektu_id;typ_subjektu;pocet;pocet_s_webom;zahrnute
+101;Soukromoprávní uživatel údajů;15516;0;nie (vylúčené)
+18;PO;10102;1;áno
+5;Obec I. Typu;5869;5793;áno
+19;PFO;583;0;nie (fyzické osoby)
+10;Notáři;436;0;nie (fyzické osoby)
+11;Orgán státní správy;397;394;áno
+6;Obec II. Typu;183;183;áno
+7;Obec III. Typu;181;181;áno
+8;Statutární města (Magistráty) a jejich obvody;165;165;áno
+13;Exekutoři;140;0;nie (fyzické osoby)
+22;Orgán veřejné moci;49;42;áno
+17;PO zřízená ze zákona;38;37;áno
+4;Ministerstvo;14;14;áno
+3;Krajský úřad;13;13;áno
+23;Organizační složka státu;5;1;áno
+2;Hospodářská komora;1;1;áno
+25;Insolvenční správci;1;0;nie (fyzické osoby)

@@ -1,0 +1,1090 @@
+{
+ "datum": "2026-12-09",
+ "subjekty_index": 33693,
+ "subjekty_zahrnute": 17017,
+ "vylucene_101": 15516,
+ "vylucene_fyzicke_osoby": 1160,
+ "s_webom": 6825,
+ "s_url_ale_bez_platnej_domeny": 80,
+ "unikatne_domeny": 6279,
+ "podla_priority": {
+  "P1": 215,
+  "P2": 612,
+  "P3": 5998,
+  "bez webu": 10192
+ },
+ "domeny_podla_priority": {
+  "P1": 208,
+  "P2": 347,
+  "P3": 5724
+ },
+ "domeny_zdielane": 65,
+ "subjekty_na_zdielanych_domenach": 611,
+ "top_zdielane": [
+  [
+   "portal.justice.cz",
+   118
+  ],
+  [
+   "mesta.obce.cz",
+   56
+  ],
+  [
+   "justice.cz",
+   49
+  ],
+  [
+   "obecni-urad.net",
+   47
+  ],
+  [
+   "volny.cz",
+   26
+  ],
+  [
+   "cuzk.cz",
+   23
+  ],
+  [
+   "infodeska.justice.cz",
+   16
+  ],
+  [
+   "financnisprava.cz",
+   15
+  ],
+  [
+   "chopos.cz",
+   15
+  ],
+  [
+   "sumavanet.cz",
+   15
+  ],
+  [
+   "policie.cz",
+   14
+  ],
+  [
+   "sweb.cz",
+   13
+  ],
+  [
+   "zelivka.cz",
+   12
+  ],
+  [
+   "verejnazaloba.cz",
+   9
+  ],
+  [
+   "cbusbs.cz",
+   8
+  ],
+  [
+   "antee.cz",
+   8
+  ],
+  [
+   "regionmtj.cz",
+   8
+  ],
+  [
+   "kr-karlovarsky.cz",
+   7
+  ],
+  [
+   "cssz.cz",
+   7
+  ],
+  [
+   "nkcr.cz",
+   7
+  ]
+ ],
+ "neplatne_url": {
+  "opravená URL": 42,
+  "neplatná URL": 116
+ },
+ "chyba_detail": 0,
+ "chyba_detail_zoznam": [],
+ "s_email_oficialni": 6176,
+ "p1_domeny": [
+  [
+   "justice.cz",
+   "Ministerstvo spravedlnosti | Justiční akademie | Krajské státní zastupitelství Ústí nad Labem | Krajský soud v Ostravě | Krajský soud v Plzni"
+  ],
+  [
+   "cuzk.cz",
+   "Český úřad zeměměřický a katastrální | Katastrální úřad pro hlavní město Prahu | Katastrální úřad pro Jihomoravský kraj | Katastrální úřad pro Jihočeský kraj | Katastrální úřad pro Karlovarský kraj"
+  ],
+  [
+   "cbusbs.cz",
+   "Český báňský úřad | Obvodní báňský úřad pro území Hlavního města Prahy a kraje Středočeského | Obvodní báňský úřad pro území kraje Karlovarského | Obvodní báňský úřad pro území kraje Ústeckého | Obvodní báňský úřad pro území krajů Jihomoravského a Zlínského"
+  ],
+  [
+   "kr-karlovarsky.cz",
+   "Karlovarský kraj | Městys Svatava | Obec Mnichov | Obec Pila | Obec Pomezí nad Ohří"
+  ],
+  [
+   "pardubice.eu",
+   "Městský obvod Pardubice I | Městský obvod Pardubice III | Městský obvod Pardubice VIII | Statutární město Pardubice"
+  ],
+  [
+   "army.cz",
+   "Ministerstvo obrany | Krajské vojenské velitelství Praha | Vojenská policie"
+  ],
+  [
+   "brno.cz",
+   "Městská část Brno-Jehnice | Městská část Brno-Vinohrady | Statutární město Brno"
+  ],
+  [
+   "opava-city.cz",
+   "Městská část Vlaštovičky | Městská část Zlatníky | Statutární město Opava"
+  ],
+  [
+   "vlada.cz",
+   "Úřad vlády České republiky | Etická komise České republiky pro ocenění účastníků odboje a odporu proti komunismu"
+  ],
+  [
+   "bosonohy.cz",
+   "Městská část Brno-Bosonohy"
+  ],
+  [
+   "brezineves.cz",
+   "Městská část Praha-Březiněves"
+  ],
+  [
+   "brno-bohunice.cz",
+   "Městská část Brno-Bohunice"
+  ],
+  [
+   "brno-jih.cz",
+   "Městská část Brno-jih"
+  ],
+  [
+   "brno-komin.cz",
+   "Městská část Brno-Komín"
+  ],
+  [
+   "brno-lisen.cz",
+   "Městská část Brno-Líšeň"
+  ],
+  [
+   "brno-oresin.cz",
+   "Městská část Brno-Ořešín"
+  ],
+  [
+   "brno-stred.cz",
+   "Městská část Brno-střed"
+  ],
+  [
+   "brno-utechov.cz",
+   "Městská část Brno-Útěchov"
+  ],
+  [
+   "bystrc.cz",
+   "Městská část Brno-Bystrc"
+  ],
+  [
+   "c-budejovice.cz",
+   "Statutární město České Budějovice"
+  ],
+  [
+   "cakovice.cz",
+   "Městská část Praha-Čakovice"
+  ],
+  [
+   "cernovice.brno.cz",
+   "Městská část Brno-Černovice"
+  ],
+  [
+   "chomutov.cz",
+   "Statutární město Chomutov"
+  ],
+  [
+   "chrlice.brno.cz",
+   "Městská část Brno-Chrlice"
+  ],
+  [
+   "chuchle.cz",
+   "Městská část Praha-Velká Chuchle"
+  ],
+  [
+   "cnb.cz",
+   "ČESKÁ NÁRODNÍ BANKA"
+  ],
+  [
+   "ctu.cz",
+   "Český telekomunikační úřad"
+  ],
+  [
+   "czso.cz",
+   "Český statistický úřad"
+  ],
+  [
+   "dablice.cz",
+   "Městská část Praha-Ďáblice"
+  ],
+  [
+   "dchabry.cz",
+   "Městská část Praha-Dolní Chabry"
+  ],
+  [
+   "dia.gov.cz",
+   "Digitální a informační agentura"
+  ],
+  [
+   "dolnimecholupy.cz",
+   "Městská část Praha-Dolní Měcholupy"
+  ],
+  [
+   "dpocernice.cz",
+   "Městská část Praha-Dolní Počernice"
+  ],
+  [
+   "eagri.cz",
+   "Ministerstvo zemědělství"
+  ],
+  [
+   "eru.cz",
+   "Energetický regulační úřad"
+  ],
+  [
+   "frydekmistek.cz",
+   "Statutární město Frýdek-Místek"
+  ],
+  [
+   "havirov-city.cz",
+   "Statutární město Havířov"
+  ],
+  [
+   "hostalkovice.ostrava.cz",
+   "Městský obvod Hošťálkovice"
+  ],
+  [
+   "hrad.cz",
+   "Kancelář prezidenta republiky"
+  ],
+  [
+   "hradeckralove.org",
+   "Statutární město Hradec Králové"
+  ],
+  [
+   "ivanovice.brno.cz",
+   "Městská část Brno-Ivanovice"
+  ],
+  [
+   "jihlava.cz",
+   "Statutární město Jihlava"
+  ],
+  [
+   "jundrov.brno.cz",
+   "Městská část Brno-Jundrov"
+  ],
+  [
+   "karvina.cz",
+   "Statutární město Karviná"
+  ],
+  [
+   "khk.cz",
+   "Královéhradecký kraj"
+  ],
+  [
+   "kninicky.eu",
+   "Městská část Brno-Kníničky"
+  ],
+  [
+   "kohoutovice.cz",
+   "Městská část Brno-Kohoutovice"
+  ],
+  [
+   "kolovraty.cz",
+   "Městská část Praha-Kolovraty"
+  ],
+  [
+   "komarov.cz",
+   "Městská část Komárov"
+  ],
+  [
+   "kr-jihomoravsky.cz",
+   "Jihomoravský kraj"
+  ],
+  [
+   "kr-moravskoslezsky.cz",
+   "Moravskoslezský kraj"
+  ],
+  [
+   "kr-stredocesky.cz",
+   "Středočeský kraj"
+  ],
+  [
+   "kr-ustecky.cz",
+   "Ústecký kraj"
+  ],
+  [
+   "kr-vysocina.cz",
+   "Kraj Vysočina"
+  ],
+  [
+   "kr-zlinsky.cz",
+   "Zlínský kraj"
+  ],
+  [
+   "kraj-jihocesky.cz",
+   "Jihočeský kraj"
+  ],
+  [
+   "kraj-lbc.cz",
+   "Liberecký kraj"
+  ],
+  [
+   "kralovopole.brno.cz",
+   "Městská část Brno-Královo Pole"
+  ],
+  [
+   "krasnepole.ostrava.cz",
+   "Městský obvod Krásné Pole"
+  ],
+  [
+   "kreslice.cz",
+   "Městská část Praha-Křeslice"
+  ],
+  [
+   "letnany.cz",
+   "Městská část Praha 18"
+  ],
+  [
+   "lhotka.ostrava.cz",
+   "Městský obvod Lhotka"
+  ],
+  [
+   "liberec.cz",
+   "STATUTÁRNÍ MĚSTO LIBEREC"
+  ],
+  [
+   "malehostice.opava-city.cz",
+   "Městská část Malé Hoštice"
+  ],
+  [
+   "malomerice.cz",
+   "Městská část Brno-Maloměřice a Obřany"
+  ],
+  [
+   "marianskehory.cz",
+   "Městský obvod Mariánské Hory a Hulváky"
+  ],
+  [
+   "martinov.ostrava.cz",
+   "Městský obvod Martinov"
+  ],
+  [
+   "mb-net.cz",
+   "Statutární město Mladá Boleslav"
+  ],
+  [
+   "mc-zbraslav.cz",
+   "Městská část Praha-Zbraslav"
+  ],
+  [
+   "mckralovice.cz",
+   "Městská část Praha-Královice"
+  ],
+  [
+   "mcnedvezi.cz",
+   "Městská část Praha-Nedvězí"
+  ],
+  [
+   "mcsatalice.cz",
+   "Městská část Praha-Satalice"
+  ],
+  [
+   "mcslatina.cz",
+   "Městská část Brno-Slatina"
+  ],
+  [
+   "mctroja.cz",
+   "Městská část Praha-Troja"
+  ],
+  [
+   "mczlicin.cz",
+   "Městská část Praha-Zličín"
+  ],
+  [
+   "mdcr.cz",
+   "Ministerstvo dopravy"
+  ],
+  [
+   "medlanky.brno.cz",
+   "Městská část Brno-Medlánky"
+  ],
+  [
+   "mesto-most.cz",
+   "Statutární město Most"
+  ],
+  [
+   "mesto-pardubice.cz",
+   "Městský obvod Pardubice V."
+  ],
+  [
+   "mesto-ul.cz",
+   "Městský obvod Ústí nad Labem-město"
+  ],
+  [
+   "mestokladno.cz",
+   "Statutární město Kladno"
+  ],
+  [
+   "mfcr.cz",
+   "Ministerstvo financí"
+  ],
+  [
+   "michalkovice.cz",
+   "Městský obvod Michálkovice"
+  ],
+  [
+   "milostovice.opava-city.cz",
+   "Městská část Milostovice"
+  ],
+  [
+   "mkcr.cz",
+   "Ministerstvo kultury"
+  ],
+  [
+   "mmdecin.cz",
+   "Statutární město Děčín"
+  ],
+  [
+   "mmkv.cz",
+   "Statutární město Karlovy Vary"
+  ],
+  [
+   "mmp.cz",
+   "Městský obvod Pardubice VI"
+  ],
+  [
+   "mmr.cz",
+   "Ministerstvo pro místní rozvoj"
+  ],
+  [
+   "moap.cz",
+   "Městský obvod Moravská Ostrava a Přívoz"
+  ],
+  [
+   "moporuba.cz",
+   "Městský obvod Poruba"
+  ],
+  [
+   "mpo.cz",
+   "Ministerstvo průmyslu a obchodu"
+  ],
+  [
+   "mpsv.cz",
+   "Ministerstvo práce a sociálních věcí"
+  ],
+  [
+   "msmt.cz",
+   "Ministerstvo školství, mládeže a tělovýchovy"
+  ],
+  [
+   "mvcr.cz",
+   "Ministerstvo vnitra"
+  ],
+  [
+   "mzcr.cz",
+   "Ministerstvo zdravotnictví"
+  ],
+  [
+   "mzp.cz",
+   "Ministerstvo životního prostředí"
+  ],
+  [
+   "mzv.cz",
+   "Ministerstvo zahraničních věcí"
+  ],
+  [
+   "nbu.cz",
+   "Národní bezpečnostní úřad"
+  ],
+  [
+   "nestemice.eu",
+   "Městský obvod Ústí nad Labem-Neštěmice"
+  ],
+  [
+   "nku.cz",
+   "Nejvyšší kontrolní úřad"
+  ],
+  [
+   "novabela.cz",
+   "Městský obvod Nová Bělá"
+  ],
+  [
+   "novaves.ostrava.cz",
+   "Městský obvod Nová Ves"
+  ],
+  [
+   "novy-liskovec.cz",
+   "Městská část Brno-Nový Lískovec"
+  ],
+  [
+   "nukib.cz",
+   "Národní úřad pro kybernetickou a informační bezpečnost"
+  ],
+  [
+   "ochrance.cz",
+   "Kancelář veřejného ochránce práv a ochránce práv dětí"
+  ],
+  [
+   "olkraj.cz",
+   "Olomoucký kraj"
+  ],
+  [
+   "olomouc.eu",
+   "Statutární město Olomouc"
+  ],
+  [
+   "ostrava-hrabova.cz",
+   "Městský obvod Hrabová"
+  ],
+  [
+   "ostrava-proskovice.cz",
+   "Městský obvod Proskovice"
+  ],
+  [
+   "ostrava-pustkovec.cz",
+   "Městský obvod Pustkovec"
+  ],
+  [
+   "ostrava.cz",
+   "Statutární město Ostrava"
+  ],
+  [
+   "ovajih.cz",
+   "Městský obvod Ostrava-Jih"
+  ],
+  [
+   "pardubice2.cz",
+   "Městský obvod Pardubice II"
+  ],
+  [
+   "pardubice4.cz",
+   "Městský obvod Pardubice IV"
+  ],
+  [
+   "pardubice7.cz",
+   "Městský obvod Pardubice VII"
+  ],
+  [
+   "pardubickykraj.cz",
+   "Pardubický kraj"
+  ],
+  [
+   "petrkovice.ostrava.cz",
+   "Městský obvod Petřkovice"
+  ],
+  [
+   "plesna.cz",
+   "Městský obvod Plesná"
+  ],
+  [
+   "plzen.eu",
+   "Statutární město Plzeň"
+  ],
+  [
+   "plzensky-kraj.cz",
+   "Plzeňský kraj"
+  ],
+  [
+   "pocernice.cz",
+   "Městská část Praha 20"
+  ],
+  [
+   "podvihov.opava-city.cz",
+   "Městská část Podvihov"
+  ],
+  [
+   "polanka.cz",
+   "Městský obvod Polanka nad Odrou"
+  ],
+  [
+   "praha-bechovice.cz",
+   "Městská část Praha-Běchovice"
+  ],
+  [
+   "praha-benice.cz",
+   "Městská část Praha-Benice"
+  ],
+  [
+   "praha-dubec.cz",
+   "Městská část Praha-Dubeč"
+  ],
+  [
+   "praha-klanovice.cz",
+   "Městská část Praha-Klánovice"
+  ],
+  [
+   "praha-kolodeje.cz",
+   "Městská část Praha-Koloděje"
+  ],
+  [
+   "praha-kunratice.cz",
+   "Městská část Praha-Kunratice"
+  ],
+  [
+   "praha-libus.cz",
+   "Městská část Praha-Libuš"
+  ],
+  [
+   "praha-lipence.cz",
+   "Městská část Praha-Lipence"
+  ],
+  [
+   "praha-lochkov.cz",
+   "Městská část Praha-Lochkov"
+  ],
+  [
+   "praha-lysolaje.cz",
+   "Městská část Praha-Lysolaje"
+  ],
+  [
+   "praha-slivenec.cz",
+   "Městská část Praha-Slivenec"
+  ],
+  [
+   "praha-suchdol.cz",
+   "Městská část Praha-Suchdol"
+  ],
+  [
+   "praha-ujezd.cz",
+   "Městská část Praha-Újezd"
+  ],
+  [
+   "praha-vinor.cz",
+   "Městská část Praha-Vinoř"
+  ],
+  [
+   "praha.eu",
+   "HLAVNÍ MĚSTO PRAHA"
+  ],
+  [
+   "praha1.cz",
+   "Městská část Praha 1"
+  ],
+  [
+   "praha10.cz",
+   "Městská část Praha 10"
+  ],
+  [
+   "praha11.cz",
+   "Městská část Praha 11"
+  ],
+  [
+   "praha12.cz",
+   "Městská část Praha 12"
+  ],
+  [
+   "praha13.cz",
+   "Městská část Praha 13"
+  ],
+  [
+   "praha14.cz",
+   "Městská část Praha 14"
+  ],
+  [
+   "praha15.cz",
+   "Městská část Praha 15"
+  ],
+  [
+   "praha16.eu",
+   "Městská část Praha 16"
+  ],
+  [
+   "praha19.cz",
+   "Městská část Praha 19"
+  ],
+  [
+   "praha2.cz",
+   "Městská část Praha 2"
+  ],
+  [
+   "praha21.cz",
+   "Městská část Praha 21"
+  ],
+  [
+   "praha22.cz",
+   "Městská část Praha 22"
+  ],
+  [
+   "praha3.cz",
+   "Městská část Praha 3"
+  ],
+  [
+   "praha4.cz",
+   "Městská část Praha 4"
+  ],
+  [
+   "praha5.cz",
+   "Městská část Praha 5"
+  ],
+  [
+   "praha6.cz",
+   "Městská část Praha 6"
+  ],
+  [
+   "praha7.cz",
+   "Městská část Praha 7"
+  ],
+  [
+   "praha8.cz",
+   "Městská část Praha 8"
+  ],
+  [
+   "praha9.cz",
+   "Městská část Praha 9"
+  ],
+  [
+   "prahanebusice.cz",
+   "Městská část Praha-Nebušice"
+  ],
+  [
+   "prahapetrovice.cz",
+   "Městská část Praha-Petrovice"
+  ],
+  [
+   "prahareporyje.cz",
+   "Městská část Praha-Řeporyje"
+  ],
+  [
+   "prednikopanina.cz",
+   "Městská část Praha-Přední Kopanina"
+  ],
+  [
+   "prerov.eu",
+   "Statutární město Přerov"
+  ],
+  [
+   "psp.cz",
+   "Česká republika - Kancelář Poslanecké sněmovny"
+  ],
+  [
+   "radvanice.ostrava.cz",
+   "Městský obvod Radvanice a Bartovice"
+  ],
+  [
+   "reckovice.brno.cz",
+   "Městská část Brno Řečkovice a Mokrá Hora"
+  ],
+  [
+   "repy.cz",
+   "Městská část Praha 17"
+  ],
+  [
+   "rrtv.cz",
+   "Rada pro rozhlasové a televizní vysílání"
+  ],
+  [
+   "seberov.cz",
+   "Městská část Praha-Šeberov"
+  ],
+  [
+   "senat.cz",
+   "Česká republika - Kancelář Senátu"
+  ],
+  [
+   "sever.brno.cz",
+   "Městská část Brno-sever"
+  ],
+  [
+   "severni-terasa.cz",
+   "Městský obvod Ústí nad Labem-Severní Terasa"
+  ],
+  [
+   "slezskaostrava.cz",
+   "Městský obvod Slezská Ostrava"
+  ],
+  [
+   "sshr.cz",
+   "Správa státních hmotných rezerv"
+  ],
+  [
+   "starabela.cz",
+   "Městský obvod Stará Bělá"
+  ],
+  [
+   "staryliskovec.cz",
+   "Městská část Brno-Starý Lískovec"
+  ],
+  [
+   "sterboholy.cz",
+   "Městská část Praha-Štěrboholy"
+  ],
+  [
+   "strekov.cz",
+   "Městský obvod Ústí nad Labem-Střekov"
+  ],
+  [
+   "suchelazce.cz",
+   "Městská část Suché Lazce"
+  ],
+  [
+   "sujb.cz",
+   "Státní úřad pro jadernou bezpečnost"
+  ],
+  [
+   "svinov.ostrava.cz",
+   "Městský obvod Svinov"
+  ],
+  [
+   "teplice.cz",
+   "Statutární město Teplice"
+  ],
+  [
+   "trebovice.webzdarma.cz",
+   "Městský obvod Třebovice"
+  ],
+  [
+   "trinecko.cz",
+   "Statutární město Třinec"
+  ],
+  [
+   "turany.cz",
+   "Městská část Brno-Tuřany"
+  ],
+  [
+   "udhpsh.cz",
+   "Úřad pro dohled nad hospodařením politických stran a politických hnutí"
+  ],
+  [
+   "umo1.plzen.eu",
+   "Městský obvod Plzeň 1"
+  ],
+  [
+   "umo10.plzen.eu",
+   "Městský obvod Plzeň 10-Lhota"
+  ],
+  [
+   "umo2.plzen.eu",
+   "Městský obvod Plzeň 2-Slovany"
+  ],
+  [
+   "umo3.plzen.eu",
+   "Městský obvod Plzeň 3"
+  ],
+  [
+   "umo4.plzen-city.cz",
+   "Městský obvod Plzeň 4"
+  ],
+  [
+   "umo5.plzen.eu",
+   "Městský obvod Plzeň 5-Křimice"
+  ],
+  [
+   "umo6.plzen.eu",
+   "Městský obvod Plzeň 6-Litice"
+  ],
+  [
+   "umo7.plzen.eu",
+   "Městský obvod Plzeň 7-Radčice"
+  ],
+  [
+   "umo8.plzen.eu",
+   "Městský obvod Plzeň 8-Černice"
+  ],
+  [
+   "umo9.plzen.eu",
+   "Městský obvod Plzeň 9-Malesice"
+  ],
+  [
+   "uohs.cz",
+   "Úřad pro ochranu hospodářské soutěže"
+  ],
+  [
+   "uoou.cz",
+   "Úřad pro ochranu osobních údajů"
+  ],
+  [
+   "upv.cz",
+   "Úřad průmyslového vlastnictví"
+  ],
+  [
+   "usoud.cz",
+   "Ústavní soud"
+  ],
+  [
+   "usti-nad-labem.cz",
+   "Statutární město Ústí nad Labem"
+  ],
+  [
+   "vavrovice.opava-city.cz",
+   "Městská část Vávrovice"
+  ],
+  [
+   "vitkovice.ostrava.cz",
+   "Městský obvod Vítkovice"
+  ],
+  [
+   "vratislavice.cz",
+   "Městský obvod Liberec-Vratislavice nad Nisou"
+  ],
+  [
+   "zabovresky.brno.cz",
+   "Městská část Brno-Žabovřesky"
+  ],
+  [
+   "zebetin.cz",
+   "Městská část Brno-Žebětín"
+  ],
+  [
+   "zidenice.cz",
+   "Městská část Brno-Židenice"
+  ],
+  [
+   "zlin.eu",
+   "Statutární město Zlín"
+  ]
+ ],
+ "typy": [
+  {
+   "typ_subjektu_id": "101",
+   "typ_subjektu": "Soukromoprávní uživatel údajů",
+   "pocet": 15516,
+   "pocet_s_webom": 0,
+   "zahrnute": "nie (vylúčené)"
+  },
+  {
+   "typ_subjektu_id": "18",
+   "typ_subjektu": "PO",
+   "pocet": 10102,
+   "pocet_s_webom": 1,
+   "zahrnute": "áno"
+  },
+  {
+   "typ_subjektu_id": "5",
+   "typ_subjektu": "Obec I. Typu",
+   "pocet": 5869,
+   "pocet_s_webom": 5793,
+   "zahrnute": "áno"
+  },
+  {
+   "typ_subjektu_id": "19",
+   "typ_subjektu": "PFO",
+   "pocet": 583,
+   "pocet_s_webom": 0,
+   "zahrnute": "nie (fyzické osoby)"
+  },
+  {
+   "typ_subjektu_id": "10",
+   "typ_subjektu": "Notáři",
+   "pocet": 436,
+   "pocet_s_webom": 0,
+   "zahrnute": "nie (fyzické osoby)"
+  },
+  {
+   "typ_subjektu_id": "11",
+   "typ_subjektu": "Orgán státní správy",
+   "pocet": 397,
+   "pocet_s_webom": 394,
+   "zahrnute": "áno"
+  },
+  {
+   "typ_subjektu_id": "6",
+   "typ_subjektu": "Obec II. Typu",
+   "pocet": 183,
+   "pocet_s_webom": 183,
+   "zahrnute": "áno"
+  },
+  {
+   "typ_subjektu_id": "7",
+   "typ_subjektu": "Obec III. Typu",
+   "pocet": 181,
+   "pocet_s_webom": 181,
+   "zahrnute": "áno"
+  },
+  {
+   "typ_subjektu_id": "8",
+   "typ_subjektu": "Statutární města (Magistráty) a jejich obvody",
+   "pocet": 165,
+   "pocet_s_webom": 165,
+   "zahrnute": "áno"
+  },
+  {
+   "typ_subjektu_id": "13",
+   "typ_subjektu": "Exekutoři",
+   "pocet": 140,
+   "pocet_s_webom": 0,
+   "zahrnute": "nie (fyzické osoby)"
+  },
+  {
+   "typ_subjektu_id": "22",
+   "typ_subjektu": "Orgán veřejné moci",
+   "pocet": 49,
+   "pocet_s_webom": 42,
+   "zahrnute": "áno"
+  },
+  {
+   "typ_subjektu_id": "17",
+   "typ_subjektu": "PO zřízená ze zákona",
+   "pocet": 38,
+   "pocet_s_webom": 37,
+   "zahrnute": "áno"
+  },
+  {
+   "typ_subjektu_id": "4",
+   "typ_subjektu": "Ministerstvo",
+   "pocet": 14,
+   "pocet_s_webom": 14,
+   "zahrnute": "áno"
+  },
+  {
+   "typ_subjektu_id": "3",
+   "typ_subjektu": "Krajský úřad",
+   "pocet": 13,
+   "pocet_s_webom": 13,
+   "zahrnute": "áno"
+  },
+  {
+   "typ_subjektu_id": "23",
+   "typ_subjektu": "Organizační složka státu",
+   "pocet": 5,
+   "pocet_s_webom": 1,
+   "zahrnute": "áno"
+  },
+  {
+   "typ_subjektu_id": "2",
+   "typ_subjektu": "Hospodářská komora",
+   "pocet": 1,
+   "pocet_s_webom": 1,
+   "zahrnute": "áno"
+  },
+  {
+   "typ_subjektu_id": "25",
+   "typ_subjektu": "Insolvenční správci",
+   "pocet": 1,
+   "pocet_s_webom": 0,
+   "zahrnute": "nie (fyzické osoby)"
+  }
+ ],
+ "priorita_podla_typu": {
+  "11 Orgán státní správy P1": 22,
+  "22 Orgán veřejné moci P1": 1,
+  "3 Krajský úřad P1": 13,
+  "4 Ministerstvo P1": 14,
+  "8 Statutární města (Magistráty) a jejich obvody P1": 165,
+  "11 Orgán státní správy P2": 372,
+  "17 PO zřízená ze zákona P2": 37,
+  "18 PO P2": 1,
+  "22 Orgán veřejné moci P2": 20,
+  "23 Organizační složka státu P2": 1,
+  "7 Obec III. Typu P2": 181,
+  "2 Hospodářská komora P3": 1,
+  "22 Orgán veřejné moci P3": 21,
+  "5 Obec I. Typu P3": 5793,
+  "6 Obec II. Typu P3": 183,
+  "11 Orgán státní správy bez webu": 3,
+  "17 PO zřízená ze zákona bez webu": 1,
+  "18 PO bez webu": 10101,
+  "22 Orgán veřejné moci bez webu": 7,
+  "23 Organizační složka státu bez webu": 4,
+  "5 Obec I. Typu bez webu": 76
+ }
+}
