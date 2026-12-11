@@ -1,0 +1,22 @@
+{
+ "slug": "praha6",
+ "sovm_url": "https://www.praha6.cz",
+ "start": "https://www.praha6.cz/",
+ "start_status": 200,
+ "robots": {
+  "status": 200,
+  "crawl_delay": null,
+  "disallow_lines": 0
+ },
+ "html_pages": 1,
+ "pages_fetched": 1,
+ "cap_hit": false,
+ "crawl_blocked": false,
+ "robots_disallow_start": false,
+ "crawl_min": 0.1,
+ "check_min": 0.0,
+ "links": 0,
+ "links_internal": 0,
+ "by_category": {},
+ "by_severity": {}
+}

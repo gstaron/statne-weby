@@ -1,0 +1,45 @@
+{
+ "slug": "mf",
+ "sovm_url": "http://www.mfcr.cz",
+ "start": "https://mf.gov.cz/",
+ "start_status": 200,
+ "robots": {
+  "status": 200,
+  "crawl_delay": null,
+  "disallow_lines": 2
+ },
+ "html_pages": 1000,
+ "pages_fetched": 1016,
+ "cap_hit": true,
+ "crawl_blocked": false,
+ "robots_disallow_start": false,
+ "crawl_min": 37.1,
+ "check_min": 203.8,
+ "links": 8992,
+ "links_internal": 6886,
+ "by_category": {
+  "4xx|internal": 29,
+  "4xx|external": 62,
+  "dns_failure|external": 26,
+  "malformed|external": 1,
+  "redirect_loop|external": 1,
+  "soft404_redirect_to_homepage|external": 4,
+  "tls_error|external": 1,
+  "connection_error|external": 1,
+  "tls_incomplete_chain|external": 3,
+  "blocked|external": 20,
+  "unverified_blocked|external": 31,
+  "redirect_other_domain|external": 689,
+  "redirect_same_domain|internal": 193,
+  "redirect_legacy_domain|internal": 121,
+  "redirect_same_domain|external": 470,
+  "redirect_http_to_https|external": 24
+ },
+ "by_severity": {
+  "high": 119,
+  "medium": 6,
+  "low": 3,
+  "unverified": 51,
+  "info": 1497
+ }
+}

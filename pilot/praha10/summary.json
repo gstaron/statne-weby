@@ -1,0 +1,44 @@
+{
+ "slug": "praha10",
+ "sovm_url": "https://praha10.cz/",
+ "start": "https://praha10.cz/",
+ "start_status": 200,
+ "robots": {
+  "status": 200,
+  "crawl_delay": null,
+  "disallow_lines": 1
+ },
+ "html_pages": 1000,
+ "pages_fetched": 1010,
+ "cap_hit": true,
+ "crawl_blocked": false,
+ "robots_disallow_start": false,
+ "crawl_min": 46.0,
+ "check_min": 301.9,
+ "links": 10354,
+ "links_internal": 9366,
+ "by_category": {
+  "dead_domain_unregistered|external": 2,
+  "4xx|internal": 23,
+  "dns_failure|external": 9,
+  "4xx|external": 67,
+  "malformed|external": 1,
+  "soft404_redirect_to_homepage|external": 10,
+  "tls_error|external": 2,
+  "connection_error|external": 1,
+  "tls_incomplete_chain|external": 2,
+  "unverified_blocked|external": 1,
+  "redirect_other_domain|external": 426,
+  "redirect_same_domain|internal": 906,
+  "redirect_same_domain|external": 218,
+  "redirect_http_to_https|external": 58
+ },
+ "by_severity": {
+  "critical": 2,
+  "high": 100,
+  "medium": 13,
+  "low": 2,
+  "unverified": 1,
+  "info": 1608
+ }
+}

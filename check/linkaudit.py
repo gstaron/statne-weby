@@ -34,7 +34,10 @@ from urllib.parse import quote, unquote, urljoin, urlsplit, urlunsplit, parse_qs
 import requests
 from bs4 import BeautifulSoup
 
-UA = "statne-weby-linkcheck/1.0 (+https://github.com/gstaron/statne-weby)"
+# Kontakt do User-Agenta (e-mail alebo URL) sa zadáva cez LINKCHECK_CONTACT; bez neho sa ostrý beh nespustí.
+CONTACT = os.environ.get("LINKCHECK_CONTACT", "").strip()
+UA = f"statne-weby-linkcheck/1.1 (+{CONTACT})" if CONTACT else "statne-weby-linkcheck/1.1"
+SITE_PARALLEL = int(os.environ.get("SITE_PARALLEL", "40"))  # koľko webov sa prechádza naraz
 GAP = float(os.environ.get("GAP", "2.0"))
 MAX_PAGES = int(os.environ.get("MAX_PAGES", "1000"))
 EXT_THREADS = int(os.environ.get("EXT_THREADS", "6"))     # vlákna na externé hostiteľa v rámci jedného webu
@@ -45,6 +48,14 @@ MAX_QUERY_VARIANTS = 10
 MAX_PAGE_NUM = 200
 SOCIAL = ("facebook.com", "youtube.com", "youtu.be", "instagram.com", "x.com", "twitter.com", "linkedin.com",
           "google.com", "goo.gl", "tiktok.com", "threads.net")
+# Odkazy „zdieľať na…“ obsahujú adresu stránky, takže sú unikátne pre každú stránku a ich overovanie
+# by len zaťažovalo sociálne siete (v pilote tisíce požiadaviek na facebook.com/x.com). Neoverujú sa.
+SHARE_RE = re.compile(r"^https?://([a-z0-9-]+\.)*(facebook\.com/(sharer|share|dialog/(share|feed))|"
+                      r"(twitter|x)\.com/(intent/|share)|linkedin\.com/(shareArticle|sharing/|cws/share)|"
+                      r"pinterest\.[a-z.]+/pin/create|reddit\.com/submit|t\.me/share|telegram\.me/share|"
+                      r"(api\.)?whatsapp\.com/send|wa\.me/\?|mail\.google\.com/mail/.*[?&]view=cm|"
+                      r"addtoany\.com/(add_to|share)|tumblr\.com/(share|widgets/share)|vk\.com/share|"
+                      r"plus\.google\.com/share|bsky\.app/intent/|threads\.net/intent/)", re.I)
 
 LOG_LOCK = threading.Lock()
 
@@ -131,10 +142,17 @@ def session():
     return s
 
 
+# Kontrolované weby s neúplným reťazcom certifikátov (prehliadače ho doplnia cez AIA, Python nie):
+# prechádzajú sa bez overenia certifikátu a chyba sa uvedie v reporte webu.
+INSECURE_HOSTS = set()
+
+
 def request(method, url):
-    g = gate(urlsplit(url).hostname or "")
+    h = urlsplit(url).hostname or ""
+    g = gate(h)
     g.wait()
-    r = session().request(method, url, timeout=(10, 25), allow_redirects=False, stream=True)
+    r = session().request(method, url, timeout=(10, 25), allow_redirects=False, stream=True,
+                          verify=h not in INSECURE_HOSTS)
     g.note(r.status_code, r.headers.get("Retry-After"))
     return r
 
@@ -303,8 +321,8 @@ class ExtCache:
 
 # ---------------------------------------------------------------- jeden web
 class Site:
-    def __init__(self, slug, url, out):
-        self.slug, self.url = slug, url
+    def __init__(self, slug, url, out, extra=()):
+        self.slug, self.url, self.extra = slug, url, list(extra)  # extra = ďalšie URL subjektov na tom istom webe
         self.D = os.path.join(out, "data", slug)
         self.R = os.path.join(out, slug)
         os.makedirs(self.D, exist_ok=True)
@@ -323,6 +341,14 @@ class Site:
             return
         u = self.url if re.match(r"^https?://", self.url) else "http://" + self.url
         r = check(u, "GET")
+        if r.get("error_type") == "tls":
+            h = urlsplit(r["final"]).hostname
+            t = tls_diag(h)
+            if t.get("code") in (20, 21):  # neúplný reťazec: web je funkčný v prehliadači, prechádzame ho
+                INSECURE_HOSTS.add(h)
+                self.meta["tls_insecure"] = {"host": h, **t}
+                log(self.slug, "neúplný reťazec certifikátov – prechádzam bez overenia certifikátu", t)
+                r = check(u, "GET")
         if r["status"] != 200 and urlsplit(u).hostname and not urlsplit(u).hostname.startswith("www."):
             r2 = check(u.replace("://", "://www.", 1), "GET")
             if r2["status"] == 200:
@@ -331,6 +357,7 @@ class Site:
         p = urlsplit(final)
         start = urlunsplit((p.scheme, p.netloc, "/", "", ""))
         names = {urlsplit(c["url"]).hostname for c in r["chain"]} | {p.hostname}
+        self.meta.setdefault("subject_checks", {})[self.url] = {"status": r["status"], "final": r["final"], "error": r.get("error")}
         self.meta.update(sovm_url=self.url, start=start, start_status=r["status"], start_error=r.get("error"),
                          start_chain=r["chain"], legacy_hosts=sorted(h for h in names if h and h != p.hostname))
         self.save_meta()
@@ -338,6 +365,8 @@ class Site:
 
     def _set_hosts(self):
         h = urlsplit(self.meta["start"]).hostname
+        if self.meta.get("tls_insecure"):
+            INSECURE_HOSTS.add(self.meta["tls_insecure"]["host"])
         self.crawl_hosts = {h}
         base = strip_www(h)
         self.internal_hosts = {h, base, "www." + base} | set(self.meta.get("legacy_hosts", []))
@@ -436,6 +465,13 @@ class Site:
         if not rp.can_fetch(UA, start):
             log(self.slug, "robots.txt zakazuje prechádzanie webu pre náš User-Agent – web sa neprechádza")
         enqueue(start)
+        for x in [self.url] + self.extra:  # konkrétne URL zo SOVM sa prechádzajú prednostne
+            x = x if re.match(r"^https?://", x) else "http://" + x
+            if urlsplit(x).path not in ("", "/"):
+                rx = check(x, "GET")
+                self.meta.setdefault("subject_checks", {})[x] = {"status": rx["status"], "final": rx["final"], "error": rx.get("error")}
+                enqueue(normalize(rx["final"], rx["final"]))
+        self.save_meta()
         for rec in done.values():
             for l in rec.get("links", []):
                 if not l["u"].startswith("MALFORMED"):
@@ -519,6 +555,8 @@ class Site:
             for u in todo:
                 if u.startswith("MALFORMED:"):
                     write({"url": u, "status": None, "error": "malformed URL", "error_type": "malformed", "chain": []})
+                elif SHARE_RE.match(u):
+                    write({"url": u, "status": None, "error": "share link – neoveruje sa", "error_type": "skipped_share", "chain": []})
                 elif u in pages:
                     p = pages[u]
                     write({"url": u, "status": p["status"], "final": p["final"], "chain": p["chain"],
@@ -602,6 +640,8 @@ class Site:
         st, et = r.get("status"), r.get("error_type")
         chain = r.get("chain") or []
         host = urlsplit(u).hostname if not u.startswith("MALFORMED") else ""
+        if et == "skipped_share":
+            return None
         if et == "blocked":
             return "blocked"
         if et == "malformed":
@@ -683,11 +723,15 @@ class Site:
                 "crawl_min": round((st.get("end", 0) - st.get("start", 0)) / 60, 1) if st else None,
                 "check_min": round(cst.get("minutes", 0), 1), "links": len(checks), "links_internal": n_int,
                 "by_category": {f"{k[0]}|{k[1]}": v for k, v in cnt.items()},
-                "by_severity": dict(Counter(x["severity"] for x in rows))}
+                "by_severity": dict(Counter(x["severity"] for x in rows)),
+                "tls_insecure": self.meta.get("tls_insecure"), "subject_urls": self.subject_urls(checks)}
         json.dump(summ, open(os.path.join(self.R, "summary.json"), "w"), ensure_ascii=False, indent=1)
         L = [f"# Kontrola odkazů – {self.meta.get('start')}", "",
              f"Adresa v SOVM: {self.meta.get('sovm_url')}; procházen web **{self.meta.get('start')}**"
              + (f" (přesměrování z {', '.join(self.meta.get('legacy_hosts', []))})" if self.meta.get("legacy_hosts") else "") + ".", "",
+             *( [f"- **Certifikát webu: neúplný řetězec** ({self.meta['tls_insecure'].get('text')}) – prohlížeče ho většinou doplní, "
+                 "ale část klientů (skripty, starší zařízení, API) se nepřipojí; web byl procházen bez ověření certifikátu"]
+               if self.meta.get("tls_insecure") else []),
              f"- HTML stránek prohledáno: **{st.get('html_pages')}** (staženo {st.get('pages_fetched')}), limit {MAX_PAGES}"
              + (" – **limit dosažen**, část webu zůstala neprohledána" if st.get("cap_hit") else ""),
              f"- Unikátních odkazů ověřeno: **{len(checks)}** (interní {n_int}, externí {len(checks) - n_int})",
@@ -705,6 +749,20 @@ class Site:
         L += ["", "Úplný seznam: `problems.csv`.", ""]
         open(os.path.join(self.R, "summary.md"), "w", encoding="utf-8").write("\n".join(L))
         return summ
+
+    def subject_urls(self, checks):
+        """Stav konkrétnych URL zo SOVM (dôležité pri weboch zdieľaných viacerými subjektmi)."""
+        sc, out = self.meta.get("subject_checks", {}), []
+        for x in [self.url] + self.extra:
+            r = sc.get(x)
+            if r is None and x.rstrip("/") == (self.meta.get("sovm_url") or "").rstrip("/"):
+                r = {"status": self.meta.get("start_status"), "final": self.meta.get("start"), "error": self.meta.get("start_error")}
+            if r is None:
+                x0 = x if re.match(r"^https?://", x) else "http://" + x
+                r = checks.get(normalize(x0, x0))
+            out.append({"sovm_url": x, "status": r.get("status") if r else None,
+                        "final": r.get("final") if r else None, "error": (r.get("error") or "")[:120] if r else None})
+        return out
 
     def run(self, ext, ext_retry):
         try:
@@ -784,7 +842,7 @@ def overall(out, sites):
         p = os.path.join(s.R, "summary.json")
         if os.path.exists(p):
             sums.append(json.load(open(p)))
-    L = ["# Pilot – kontrola odkazů na P1 webech", "",
+    L = [f"# {os.environ.get('REPORT_TITLE', 'Kontrola odkazů na P1 webech')}", "",
          f"Celková doba běhu: {sum(r['minutes'] for r in rs['runs']):.0f} min; požadavků celkem {sum(rs['requests'].values())} "
          f"na {len(rs['requests'])} serverů; zásahů do společné cache externích URL {sum(r.get('ext_cache_hits', 0) for r in rs['runs'])}.", "",
          "| web | HTML stránek | limit | odkazů | critical | high | medium | unverified | crawl min | kontrola min |",
@@ -793,6 +851,12 @@ def overall(out, sites):
         bs = s["by_severity"]
         L.append(f"| {s['start']} | {s['html_pages']} | {'ano' if s['cap_hit'] else 'ne'}{' **BLOK**' if s.get('crawl_blocked') else ''}{' **robots.txt zakazuje**' if s.get('robots_disallow_start') else ''} | {s['links']} | "
                  f"{bs.get('critical', 0)} | {bs.get('high', 0)} | {bs.get('medium', 0)} | {bs.get('unverified', 0)} | {s['crawl_min']} | {s['check_min']} |")
+    bad = [(s["slug"], x) for s in sums for x in s.get("subject_urls") or [] if x.get("status") not in (200, None) or x.get("error")]
+    tlsw = [s["start"] for s in sums if s.get("tls_insecure")]
+    if bad or tlsw:
+        L += ["", "## Adresy ze SOVM a certifikáty", ""]
+        L += [f"- {sl}: {x['sovm_url']} → {x['status'] or x['error']} {x.get('final') or ''}" for sl, x in bad]
+        L += [f"- {u}: neúplný řetězec certifikátů" for u in tlsw]
     L += ["", "## Blokování (429 / série 403 / Retry-After)", ""]
     if rs.get("blocks"):
         for h, b in rs["blocks"].items():
@@ -801,7 +865,7 @@ def overall(out, sites):
     else:
         L.append("- žádné")
     L += ["", "## Nejvíce požadavků na server", ""] + [f"- {h}: {n}" for h, n in list(rs["requests"].items())[:25]]
-    open(os.path.join(out, "PILOT.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")
+    open(os.path.join(out, os.environ.get("REPORT_FILE", "SUMMARY.md")), "w", encoding="utf-8").write("\n".join(L) + "\n")
 
 
 def main():
@@ -811,8 +875,8 @@ def main():
     for line in open(sites_file, encoding="utf-8"):
         line = line.split("#")[0].strip()
         if line:
-            slug, url = line.split()[:2]
-            sites.append(Site(slug, url, out))
+            slug, url, *extra = line.split()
+            sites.append(Site(slug, url, out, extra))
     if cmd == "report":
         for s in sites:
             s.resolve() if "start" in s.meta else None
@@ -820,6 +884,8 @@ def main():
                 s.report()
         overall(out, sites)
         return
+    if not CONTACT:
+        sys.exit("Chýba LINKCHECK_CONTACT (e-mail alebo URL do User-Agenta) – ostrý beh sa nespustí.")
     t0 = time.time()
     ext = ExtCache(os.path.join(out, "data", "ext_checks.jsonl"))
     ext_retry = ExtCache(os.path.join(out, "data", "ext_checks_retry.jsonl"))
@@ -832,8 +898,26 @@ def main():
             log("run", "požiadavky:", ", ".join(f"{g.host}={g.count}" for g in top),
                 "| bloky:", [g.host for g in GATES.values() if g.events])
     threading.Thread(target=periodic, daemon=True).start()
+    # najprv sa zistí cieľový web každého subjektu (staré domény presmerúvajú napr. na *.gov.cz);
+    # subjekty, ktoré skončia na tom istom webe, sa prechádzajú raz
+    with ThreadPoolExecutor(min(len(sites), SITE_PARALLEL)) as ex:
+        list(ex.map(lambda s: s.resolve(), sites))
+    by_start, uniq = {}, []
+    for s in sites:
+        k = s.meta.get("start") if s.meta.get("start_status") == 200 else None
+        if k and k in by_start:
+            first = by_start[k]
+            first.extra += [s.url] + s.extra
+            first.meta.setdefault("merged", []).append(s.slug)
+            first.save_meta()
+            log(s.slug, "rovnaký web ako", first.slug, "– prechádza sa raz")
+            continue
+        if k:
+            by_start[k] = s
+        uniq.append(s)
+    sites = uniq
     try:
-        with ThreadPoolExecutor(len(sites)) as ex:
+        with ThreadPoolExecutor(min(len(sites), SITE_PARALLEL)) as ex:
             list(ex.map(lambda s: s.run(ext, ext_retry), sites))
     finally:
         stop.set()

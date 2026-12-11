@@ -1,0 +1,50 @@
+{
+ "slug": "mzp",
+ "sovm_url": "http://www.mzp.cz/",
+ "start": "https://mzp.gov.cz/",
+ "start_status": 200,
+ "robots": {
+  "status": 200,
+  "crawl_delay": null,
+  "disallow_lines": 40
+ },
+ "html_pages": 1000,
+ "pages_fetched": 1028,
+ "cap_hit": true,
+ "crawl_blocked": false,
+ "robots_disallow_start": false,
+ "crawl_min": 42.1,
+ "check_min": 181.8,
+ "links": 7466,
+ "links_internal": 6362,
+ "by_category": {
+  "dead_domain_unregistered|external": 1,
+  "4xx|internal": 20,
+  "4xx|external": 30,
+  "dns_failure|external": 22,
+  "5xx|external": 9,
+  "connection_refused|external": 1,
+  "redirect_loop|external": 6,
+  "soft404_redirect_to_homepage|internal": 1,
+  "soft404_redirect_to_homepage|external": 11,
+  "timeout|external": 3,
+  "connection_error|external": 1,
+  "tls_incomplete_chain|external": 2,
+  "unverified_blocked|internal": 28,
+  "unverified_blocked|external": 57,
+  "blocked|external": 46,
+  "redirect_other_domain|external": 184,
+  "redirect_same_domain|internal": 89,
+  "redirect_legacy_domain|internal": 11,
+  "redirect_same_domain|external": 77,
+  "redirect_http_to_https|external": 34
+ },
+ "by_severity": {
+  "critical": 1,
+  "high": 88,
+  "medium": 16,
+  "low": 2,
+  "unverified": 131,
+  "info": 395
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "slug": "praha",
+ "sovm_url": "https://praha.eu",
+ "start": "https://praha.eu/",
+ "start_status": 200,
+ "robots": {
+  "status": 200,
+  "crawl_delay": null,
+  "disallow_lines": 13
+ },
+ "html_pages": 1000,
+ "pages_fetched": 1013,
+ "cap_hit": true,
+ "crawl_blocked": false,
+ "robots_disallow_start": false,
+ "crawl_min": 43.3,
+ "check_min": 272.5,
+ "links": 20013,
+ "links_internal": 8346,
+ "by_category": {
+  "4xx|internal": 54,
+  "5xx|internal": 5,
+  "4xx|external": 914,
+  "connection_refused|external": 8,
+  "dns_failure|external": 20,
+  "malformed|external": 2,
+  "5xx|external": 5,
+  "redirect_loop|external": 3,
+  "soft404_redirect_to_homepage|internal": 1,
+  "soft404_redirect_to_homepage|external": 27,
+  "timeout|external": 22,
+  "tls_error|external": 4,
+  "connection_error|external": 36,
+  "tls_incomplete_chain|external": 11,
+  "unverified_blocked|external": 139,
+  "blocked|external": 44,
+  "redirect_other_domain|external": 573,
+  "redirect_same_domain|internal": 706,
+  "redirect_legacy_domain|internal": 6,
+  "redirect_same_domain|external": 1293,
+  "redirect_http_to_https|internal": 1,
+  "redirect_http_to_https|external": 133
+ },
+ "by_severity": {
+  "high": 1011,
+  "medium": 90,
+  "low": 11,
+  "unverified": 183,
+  "info": 2712
+ }
+}

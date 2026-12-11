@@ -19,4 +19,17 @@ Beh sa dá prerušiť a spustiť znova, pokračuje z `pilot/data/`. Výstupy: `p
   - Na zablokovaný server už nejdú žiadne ďalšie požiadavky. V reporte má kategóriu `blocked`, nie je to chyba odkazu.
 - **robots.txt** (vrátane `Crawl-delay`) sa rešpektuje pri prechádzaní webu. Ak robots.txt zakazuje náš User-Agent, web sa neprechádza.
 - Prechádza sa najviac `MAX_PAGES` HTML stránok na web (predvolene 1000). Kalendáre, filtre, vyhľadávanie a súbory sa neprechádzajú, len overia.
-- Posielajú sa len požiadavky GET a HEAD, s User-Agentom `statne-weby-linkcheck/1.0 (+https://github.com/gstaron/statne-weby)`. Bez VPN a bez striedania IP.
+- Posielajú sa len požiadavky GET a HEAD, s User-Agentom `statne-weby-linkcheck/1.1 (+<kontakt>)`; kontakt sa zadáva v `LINKCHECK_CONTACT` a bez neho sa beh nespustí (pilot 9. 12. ešte odkazoval na repozitár, ktorý je teraz súkromný). Bez VPN a bez striedania IP.
+- Odkazy „zdieľať na Facebook/X/LinkedIn…“ sa neoverujú (v pilote tvorili tisíce zbytočných požiadaviek na sociálne siete).
+- Web s neúplným reťazcom certifikátov (napr. kr-jihomoravsky.cz v pilote) sa prechádza bez overenia certifikátu a chyba sa uvedie v jeho reporte.
+
+## Celé P1
+
+```
+python3 -I scripts/p1_sites.py                      # check/p1.txt: 208 domén z ovm_weby.csv
+LINKCHECK_CONTACT=... nohup python3 -I check/linkaudit.py run check/p1.txt p1 > p1/run.log 2>&1 &
+```
+
+- Najprv sa pre každý subjekt zistí cieľový web (staré domény → *.gov.cz); subjekty na tom istom webe sa prechádzajú raz.
+- Konkrétne URL zo SOVM (napr. `brno.cz/mc/jehnice`) sa overia a prechádzajú prednostne; ich stav je v `summary.json` (`subject_urls`) a v `p1/SUMMARY.md`.
+- Naraz sa prechádza `SITE_PARALLEL` webov (predvolene 40). Dáta 9 webov z pilotu sú skopírované do `p1/data/`, takže sa neprechádzajú znova.

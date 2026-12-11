@@ -1,0 +1,48 @@
+{
+ "slug": "mpsv",
+ "sovm_url": "http://www.mpsv.cz",
+ "start": "https://mpsv.gov.cz/",
+ "start_status": 200,
+ "robots": {
+  "status": 200,
+  "crawl_delay": null,
+  "disallow_lines": 7
+ },
+ "html_pages": 1000,
+ "pages_fetched": 1063,
+ "cap_hit": true,
+ "crawl_blocked": false,
+ "robots_disallow_start": false,
+ "crawl_min": 41.3,
+ "check_min": 200.3,
+ "links": 7735,
+ "links_internal": 6567,
+ "by_category": {
+  "dead_domain_unregistered|external": 2,
+  "4xx|internal": 73,
+  "4xx|external": 52,
+  "dns_failure|external": 13,
+  "5xx|external": 3,
+  "malformed|external": 1,
+  "timeout|external": 5,
+  "soft404_redirect_to_homepage|external": 8,
+  "connection_error|external": 2,
+  "tls_error|external": 4,
+  "tls_incomplete_chain|external": 2,
+  "unverified_blocked|external": 9,
+  "blocked|external": 2,
+  "redirect_other_domain|internal": 18,
+  "redirect_other_domain|external": 211,
+  "redirect_same_domain|internal": 168,
+  "redirect_same_domain|external": 111,
+  "redirect_http_to_https|external": 35
+ },
+ "by_severity": {
+  "critical": 2,
+  "high": 142,
+  "medium": 19,
+  "low": 2,
+  "unverified": 11,
+  "info": 543
+ }
+}

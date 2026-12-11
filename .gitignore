@@ -2,3 +2,5 @@
 raw/
 __pycache__/
 pilot/data/
+p1/data/
+*/run.log

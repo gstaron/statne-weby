@@ -1,0 +1,41 @@
+{
+ "slug": "csu",
+ "sovm_url": "https://www.czso.cz/",
+ "start": "https://csu.gov.cz/",
+ "start_status": 200,
+ "robots": {
+  "status": 200,
+  "crawl_delay": null,
+  "disallow_lines": 11
+ },
+ "html_pages": 1000,
+ "pages_fetched": 1005,
+ "cap_hit": true,
+ "crawl_blocked": false,
+ "robots_disallow_start": false,
+ "crawl_min": 33.7,
+ "check_min": 238.5,
+ "links": 12550,
+ "links_internal": 8015,
+ "by_category": {
+  "4xx|internal": 28,
+  "4xx|external": 6,
+  "soft404_redirect_to_homepage|internal": 1,
+  "soft404_redirect_to_homepage|external": 2,
+  "timeout|external": 1,
+  "blocked|external": 1,
+  "unverified_blocked|external": 29,
+  "redirect_other_domain|external": 67,
+  "redirect_legacy_domain|internal": 13,
+  "redirect_same_domain|internal": 53,
+  "redirect_same_domain|external": 3002,
+  "redirect_http_to_https|internal": 2,
+  "redirect_http_to_https|external": 13
+ },
+ "by_severity": {
+  "high": 34,
+  "medium": 4,
+  "unverified": 30,
+  "info": 3150
+ }
+}
