@@ -353,6 +353,10 @@ class Site:
             r2 = check(u.replace("://", "://www.", 1), "GET")
             if r2["status"] == 200:
                 r = r2
+        if r["status"] != 200 and u.startswith("http://"):  # niektoré weby nemajú port 80 vôbec
+            r2 = check("https://" + u[7:], "GET")
+            if r2["status"] == 200:
+                r = r2
         final = r["final"]
         p = urlsplit(final)
         start = urlunsplit((p.scheme, p.netloc, "/", "", ""))
